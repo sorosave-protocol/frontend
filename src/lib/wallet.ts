@@ -26,6 +26,16 @@ export async function getPublicKey(): Promise<string | null> {
   }
 }
 
+export async function signMessage(message: string): Promise<string | null> {
+  try {
+    // Freighter API v2 signs arbitrary messages with signBlob.
+    return await freighter.signBlob(message);
+  } catch (error) {
+    console.error("Failed to sign message:", error);
+    return null;
+  }
+}
+
 export async function signTransaction(
   xdr: string,
   networkPassphrase: string
